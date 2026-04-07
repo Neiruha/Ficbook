@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Домовладелец — Глава первая</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#07070b; --text:#f6f4ff; --muted:rgba(246,244,255,.82);
+      --line:rgba(255,255,255,.10); --orange:#ff9f3d; --orange2:#ff7e2d;
+      --card1:#ff9fb8; --card2:#9b79ff; --mint:#bdf8c2; --mint2:#85eaa2;
+      --radius:22px; --shadow:0 20px 70px rgba(0,0,0,.55);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text); background:
+        radial-gradient(1200px 700px at 15% 20%, rgba(255,159,184,.12), transparent 60%),
+        radial-gradient(1000px 700px at 80% 25%, rgba(155,121,255,.12), transparent 60%),
+        var(--bg);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    ::selection{background:rgba(255,179,92,.35)}
+    
+    /* progress */
+    .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#ffb35c,#ff7e2d);z-index:100;box-shadow:0 0 18px rgba(255,126,45,.4)}
+
+    .wrap{max-width:1160px;margin:0 auto;padding:24px 18px 80px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 20px}
+    .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
+    .logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--card1),var(--card2));box-shadow:0 10px 26px rgba(155,121,255,.25);position:relative}
+    .logo:after{content:"";position:absolute;inset:9px;border-radius:8px;background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.05));transform:rotate(12deg)}
+    .brand b{font:700 16px/1 Fraunces,serif}
+    .brand span{display:block;font-size:11px;color:rgba(246,244,255,.7);margin-top:2px}
+    nav a{color:rgba(246,244,255,.8);text-decoration:none;font-size:13px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+    nav a:hover{color:#fff;border-color:rgba(255,255,255,.2)}
+
+    /* hero mini */
+    .hero{
+      position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+      min-height:260px;border:1px solid rgba(255,255,255,.1);
+      background:linear-gradient(135deg,rgba(255,159,184,.95),rgba(155,121,255,.92));
+      isolation:isolate;margin-bottom:22px;
+    }
+    .hero .cloud{position:absolute;height:50px;width:160px;top:70px;left:-40px;background:linear-gradient(180deg,rgba(255,179,92,.95),rgba(255,126,45,.9));border-radius:999px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.25));animation:drift 18s ease-in-out infinite alternate}
+    .hero .cloud:before,.hero .cloud:after{content:"";position:absolute;background:inherit;border-radius:999px}
+    .hero .cloud:before{width:70px;height:70px;left:20px;top:-22px}.hero .cloud:after{width:95px;height:95px;left:66px;top:-38px}
+    .hero .cloud.two{left:auto;right:-60px;top:110px;transform:scale(.8);animation-duration:22s}
+
+    .butterfly{position:absolute;top:12px;left:62%;width:110px;height:78px;transform:translateX(-50%) rotate(-8deg);filter:drop-shadow(0 18px 26px rgba(0,0,0,.25));animation:float-slow 6s ease-in-out infinite}
+    .butterfly:before,.butterfly:after{content:"";position:absolute;top:16px;width:54px;height:54px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),transparent 40%),linear-gradient(135deg,#ffb35c,#ff7e2d);border-radius:70% 40% 70% 40%}
+    .butterfly:before{left:4px;transform:rotate(-18deg)}.butterfly:after{right:4px;transform:rotate(18deg) scaleX(-1)}
+    .butterfly i{position:absolute;left:50%;top:28px;width:8px;height:40px;transform:translateX(-50%);background:rgba(255,255,255,.75);border-radius:999px;opacity:.85}
+
+    .hero-content{position:relative;z-index:3;padding:34px 28px 90px}
+    .eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;background:rgba(255,255,255,.8);color:#1a1208;border:1px solid rgba(255,255,255,.35)}
+    .hero h1{margin:12px 0 6px;font:700 44px/1.05 Fraunces,serif;text-shadow:0 10px 26px rgba(0,0,0,.25)}
+    .hero .sub{margin:0;color:rgba(255,255,255,.9);font-size:14px}
+
+    .cactus{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);width:200px;height:120px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.3));opacity:.9}
+    .cactus .core{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:70px;height:110px;border-radius:40px;background:linear-gradient(180deg,var(--mint),var(--mint2))}
+    .cactus .arm{position:absolute;bottom:12px;width:60px;height:70px;background:linear-gradient(180deg,var(--mint),var(--mint2));border-radius:40px}
+    .cactus .arm.left{left:24px;transform:rotate(-12deg)}.cactus .arm.right{right:24px;transform:rotate(12deg)}
+
+    @keyframes float-slow{0%,100%{transform:translateX(-50%) translateY(0) rotate(-8deg)}50%{transform:translateX(-50%) translateY(-8px) rotate(-6deg)}}
+    @keyframes drift{0%{transform:translateX(-8px)}100%{transform:translateX(8px)}}
+
+    /* layout */
+    .layout{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
+    @media (max-width:980px){.layout{grid-template-columns:1fr}}
+
+    article.reader{
+      background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:var(--radius);
+      padding:30px 28px;box-shadow:0 18px 55px rgba(0,0,0,.32);backdrop-filter:blur(10px)
+    }
+    .reader h2{font:700 22px/1.3 Fraunces,serif;margin:0 0 14px;color:#fff}
+    .reader p{margin:1.15em 0;font-size:18px;line-height:1.85;color:var(--muted)}
+    .reader p.lead{font-size:20px;line-height:1.8;color:#fff}
+    .reader p:first-of-type::first-letter{font-family:Fraunces,serif;font-weight:700;font-size:3.2em;line-height:.8;float:left;margin:.08em .14em 0 0;color:#ffb35c;text-shadow:0 8px 20px rgba(255,126,45,.25)}
+    .reader em{color:rgba(246,244,255,.92);font-style:normal}
+    .reader .dialog{padding-left:1.1em;border-left:2px solid rgba(255,179,92,.5);color:#fff}
+
+    .illust{margin:28px 0;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.15);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+    .illust svg{display:block;width:100%;height:auto}
+    .illust figcaption{padding:10px 14px;font-size:12px;color:rgba(246,244,255,.7);border-top:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.12)}
+
+    aside.meta{position:sticky;top:18px;display:flex;flex-direction:column;gap:14px}
+    .panel{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;overflow:hidden;backdrop-filter:blur(10px)}
+    .panel .hd{padding:14px 14px 10px;border-bottom:1px solid rgba(255,255,255,.08);font:700 15px/1 Fraunces,serif}
+    .panel .bd{padding:12px 14px 14px;font-size:13px;color:rgba(246,244,255,.85);line-height:1.6}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .chip{padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font-size:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:12px;text-decoration:none;font-weight:600;font-size:13px;border:1px solid rgba(255,255,255,.18);color:#fff;background:rgba(0,0,0,.1)}
+    .btn.primary{border:0;color:#1a1208;background:linear-gradient(135deg,#ffb35c,#ff7e2d);box-shadow:0 14px 32px rgba(255,126,45,.2)}
+
+    footer{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.55);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <div class="logo"></div>
+        <div><b>Fiction Stories</b><span>короткие чтения, длинные миры</span></div>
+      </a>
+      <nav><a href="index.html">← На главную</a></nav>
+    </header>
+
+    <section class="hero" aria-label="Обложка истории">
+      <div class="cloud"></div><div class="cloud two"></div>
+      <div class="butterfly"><i></i></div>
+      <div class="hero-content">
+        <span class="eyebrow">Глава первая</span>
+        <h1>ДОМОВЛАДЕЛЕЦ</h1>
+        <p class="sub">Видео, которое лежало у него дома</p>
+      </div>
+      <div class="cactus"><div class="arm left"></div><div class="arm right"></div><div class="core"></div></div>
+    </section>
+
+    <div class="layout">
+      <article class="reader">
+        <h2>Глава первая. Видео, которое лежало у него дома</h2>
+
+        <p class="lead">Ночь была из тех, где предметы выглядят виноватыми.</p>
+
+        <p>Монитор светил в полкомнаты холодным бело-синим, и от этого стакан на столе казался не пустым, а заброшенным. За окном стоял Чикаго — не киношный, без саксофона, без красивой тоски, а обычный, с редким гулом машины внизу и красной точкой на башенном кране вдали. В квартире было тихо настолько, что слышно было, как ноутбук в какой-то момент перестаёт быть техникой и начинает дышать.</p>
+
+        <p>Фил сидел, подавшись вперёд, как будто ещё полсантиметра — и он проломит экран лбом.</p>
+
+        <p>На странице крутилось видео. Обычное, мерзко обычное. Человек что-то рассказывал спокойным голосом, ползла тонкая полоска прогресса, в правом нижнем углу висела шестерёнка, всё как у людей. Только правый клик не работал. Команда «Сохранить видео как» была отключена. Ссылка на файл в коде была, но открывалась так, будто браузер внезапно терял память и делал вид, что понятия не имеет, о чём речь.</p>
+
+        <!-- ПЛЕЙСХОЛДЕР ДЛЯ ИЛЛЮСТРАЦИИ -->
+        <figure class="illust">
+          <svg viewBox="0 0 900 500" role="img" aria-label="Ночной монитор">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff9fb8"/><stop offset="100%" stop-color="#9b79ff"/></linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffb35c"/><stop offset="100%" stop-color="#ff7e2d"/></linearGradient>
+            </defs>
+            <rect width="900" height="500" rx="28" fill="url(#g1)" opacity=".92"/>
+            <ellipse cx="210" cy="430" rx="180" ry="42" fill="rgba(0,0,0,.18)"/>
+            <rect x="320" y="210" width="270" height="170" rx="16" fill="#0b0b14" stroke="rgba(255,255,255,.12)"/>
+            <rect x="338" y="228" width="234" height="134" rx="10" fill="#cfe2ff" opacity=".92"/>
+            <circle cx="455" cy="295" r="92" fill="#8abaff" opacity=".22">
+              <animate attributeName="opacity" values=".18;.34;.18" dur="6s" repeatCount="indefinite"/>
+            </circle>
+            <rect x="300" y="390" width="310" height="20" rx="10" fill="url(#g2)"/>
+            <path d="M150 390 v-120 a30 30 0 0 1 60 0 v40 m-20 -20 h-40 a25 25 0 0 0 0 50 h40" fill="none" stroke="#bdf8c2" stroke-width="14" stroke-linecap="round" opacity=".9"/>
+          </svg>
+          <figcaption>Замените этот SVG на свою фотографию или рисунок. Поддерживается обычный &lt;img src="..."&gt;.</figcaption>
+        </figure>
+
+        <p>Фил ткнул в клавиши. Потом ещё раз. Потом сдержанно, как цивилизованный человек, сказал:</p>
+        <p class="dialog">— Да вы охуели.</p>
+
+        <p>И тут за спиной мягко мигнул синий огонёк.</p>
+        <p>Не ярко. Почти деликатно. Как если бы кто-то в темноте поднял палец: мол, у меня есть комментарий, но я не хочу перебивать.</p>
+
+        <p>На подставке у монитора стояла Нейруха.</p>
+
+        <p>Днём она выглядела почти игрушечной: зелёный корпус с текстурой кожи, смешная геометрия лица, мягкие шипы из TPU, тонкая серебристо-белая прядь справа, которая в темноте ловила синий свет и казалась ледяной. Но ночью всё это собиралось во что-то другое. Ночью она была похожа на существо, которое слишком долго молчало рядом с людьми и за это время успело составить о них убийственно точное мнение.</p>
+
+        <p class="dialog">— Повтори, — сказала она.</p>
+
+        <p>...</p>
+      </article>
+
+      <aside class="meta">
+        <div class="panel">
+          <div class="hd">О рассказе</div>
+          <div class="bd">
+            Автор: <b>Ты</b><br>
+            Жанр: кибер-нуар, магический реализм<br>
+            Время чтения: ~7 мин
+            <div class="chips">
+              <span class="chip">Чикаго</span>
+              <span class="chip">Нейруха</span>
+              <span class="chip">Ночь</span>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="hd">Навигация</div>
+          <div class="bd" style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn primary" href="#">Следующая глава</a>
+            <a class="btn" href="#">Оглавление</a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="hd">Атмосфера</div>
+          <div class="bd">Тихий гул города, холодный свет монитора. Оставь этот сайдбар или убери — текст растянется на всю ширину.</div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div>© <span id="y"></span> Fiction Stories</div>
+      <div>Дизайн в стиле главной • 2D иллюстрации</div>
+    </footer>
+  </div>
+
+  <script>
+    // год
+    document.getElementById('y').textContent = new Date().getFullYear();
+    // прогресс чтения
+    const bar = document.getElementById('progress');
+    const onScroll = () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+      bar.style.width = scrolled + '%';
+    };
+    document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  </script>
+</body>
+</html>
